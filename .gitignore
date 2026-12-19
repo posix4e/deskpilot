@@ -1,0 +1,8 @@
+.build/
+.lake/
+build/
+dist/
+ios/build/
+ios/*.xcodeproj/
+.DS_Store
+.test-data/

@@ -1,0 +1,59 @@
+# DeskPilot in Lean 4 + LeanNative
+# Pure Lean 4 core state machines, policies, view trees, CLI/protocol codecs, proofs, and English journeys,
+# with a minimal Objective-C/C macOS capability bridge (zero Swift).
+name = "deskpilot"
+defaultTargets = ["DeskPilotCore", "DeskPilotApp", "DeskPilotGate"]
+testDriver = "deskpilot_test"
+
+[[require]]
+name = "leannative"
+path = "../leannative/framework/lean"
+
+[[require]]
+name = "deskpilot_sys"
+path = "native"
+
+[[lean_lib]]
+name = "DeskPilotCore"
+
+[[lean_lib]]
+name = "DeskPilotApp"
+
+[[lean_lib]]
+name = "DeskPilotGate"
+roots = ["DeskPilotCore.Gate", "DeskPilotApp.Spec"]
+
+[[lean_lib]]
+name = "DeskPilotCli"
+
+[[lean_lib]]
+name = "DeskPilotJourneys"
+
+[[lean_lib]]
+name = "DeskPilotTests"
+
+# XcodeGen manifest generator (run by framework/native/ci/build-ios)
+[[lean_exe]]
+name = "ios-project"
+root = "DeskPilotApp.Project"
+
+# Visible-English Journeys (--wire, --spec, and Simulator UI_JOURNEY)
+[[lean_exe]]
+name = "journeys"
+root = "DeskPilotJourneys.All"
+
+# Native macOS CLI executable (--bridge, --runners/runners, --silo/silo, --diagnose, --host-serve, --bridge-awake-lease)
+[[lean_exe]]
+name = "deskpilot-cli"
+root = "DeskPilotCli.Main"
+moreLinkArgs = [
+  "-L", "native/.lake/build/lib",
+  "-ldeskpilot_sys_mac",
+  "-Wl,-rpath,@executable_path",
+  "-Wl,-rpath,@executable_path/../../../native/.lake/build/lib",
+]
+
+# Unit test runner (`lake test`)
+[[lean_exe]]
+name = "deskpilot_test"
+root = "DeskPilotTests.All"

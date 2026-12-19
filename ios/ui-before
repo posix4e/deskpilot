@@ -1,0 +1,6 @@
+#!/bin/bash
+# DeskPilot UI_BEFORE hook for wire-journeys and ui-tests.
+# Enables Debug scripted fake hardware/daemons/USB phones so journeys never touch live host services.
+set -euo pipefail
+OUT="${1:?evidence directory}"
+echo "DESKPILOT_E2E=1" >> "$OUT/test-env"
