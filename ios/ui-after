@@ -1,4 +1,4 @@
 #!/bin/bash
-# DeskPilot UI_AFTER hook for wire-journeys and ui-tests.
+# DeskPilot UI_AFTER hook for ui-tests.
 set -euo pipefail
 exit 0

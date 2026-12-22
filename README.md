@@ -24,7 +24,7 @@ A native macOS menu-bar utility and CLI rewritten from the ground up in **Lean 4
 - **`native/dp_sys.m`, `ios/DeskPilotCapabilities.m`, `ios/DeskPilotMacBridge/`** (pure Objective-C/C, zero Swift):
   - Thin OS capability bridge for `IOPMAssertion`, `IOPSCopyPowerSourcesInfo`, CoreGraphics mirroring, `dlopen(DisplayServices)` brightness, `NSUserDefaults`, `flock`-locked bridge config, `posix_spawn`, `dlopen(libusb-1.0.dylib)`, `CommonCrypto` SHA-256, `SMAppService`, and `NSStatusItem` via `DeskPilotMacBridge.bundle`.
 - **`DeskPilotJourneys/All.lean` & `SPEC.md`**:
-  - Five visible-English `LeanNative.Journey.English` end-to-end journeys producing headless wire runs + `coverage.json`, deterministic living specification (`SPEC.md`), iOS Simulator screenshots + MP4 video, and three-way visual `journey-qa` with mandatory sabotaged negative controls.
+  - Five visible-English `LeanNative.Journey.English` end-to-end journeys producing deterministic living specification (`SPEC.md`), iOS Simulator screenshots + MP4 video, and three-way visual `journey-qa` with mandatory sabotaged negative controls.
 
 ## Build, Verify, and Run
 
@@ -34,16 +34,9 @@ Requires macOS 14+, Xcode, `elan` (`leanprover/lean4:v4.35.0`), and a sibling Le
 # 1. Build Lean libraries, proofs, axiom gate, and unit tests
 lake build
 lake test
+lake build ios-project deskpilot-cli journeys
 
-# 2. Run headless visible-English journeys + coverage + wire QA (with negative controls)
-APP_DIR="$PWD" UI_BEFORE="$PWD/ios/ui-before" UI_AFTER="$PWD/ios/ui-after" \
-  ../leannative/framework/native/ci/wire-journeys journeys
-../leannative/framework/native/ci/journey-qa build/wire-journeys
-
-# 3. Regenerate and verify deterministic living specification
-.lake/build/bin/journeys --spec --spec-out SPEC.md /tmp/deskpilot-spec
-
-# 4. Run iOS Simulator UI journeys + media + 3-way visual QA (Vision OCR + negative controls)
+# 2. Run iOS Simulator UI journeys (writes SPEC.md) + media + 3-way visual QA (Vision OCR + negative controls)
 APP_DIR="$PWD" APP_ROOT=DeskPilotApp SCHEME=DeskPilot \
   UI_OUT="$PWD/build/sim-journeys" UI_BEFORE="$PWD/ios/ui-before" UI_AFTER="$PWD/ios/ui-after" \
   UI_JOURNEY="$PWD/.lake/build/bin/journeys" \
@@ -51,7 +44,7 @@ APP_DIR="$PWD" APP_ROOT=DeskPilotApp SCHEME=DeskPilot \
 ../leannative/framework/native/ci/journey-media build/sim-journeys build/sim-media
 ../leannative/framework/native/ci/journey-qa build/sim-journeys --media build/sim-media --require-png --require-video
 
-# 5. Package Mac Catalyst Release app + CLI into dist/DeskPilot.app
+# 3. Package Mac Catalyst Release app + CLI into dist/DeskPilot.app
 bash scripts/build-app.sh
 ```
 

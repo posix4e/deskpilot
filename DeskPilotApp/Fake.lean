@@ -5,8 +5,8 @@ import DeskPilotApp.Model
 /-! # DeskPilotApp.Fake
 
 Scripted hardware, display, bridge, GitHub Actions runner, and Silo Phone environment used
-exclusively in Debug test mode (`DESKPILOT_E2E=1`, verified via the shell's `build` capability)
-or headless `--wire` journeys. Release builds never instantiate this module.
+exclusively in Debug test mode (`DESKPILOT_E2E=1`, verified via the shell's `build` capability).
+Release builds never instantiate this module.
 
 Scenarios (`DESKPILOT_E2E_SCENARIO`):
 - `default`: AC home desk (`Studio Display`, `3440×1440 @ 100Hz`), paired Mac mini online,
