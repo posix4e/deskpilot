@@ -37,7 +37,7 @@ name = "DeskPilotTests"
 name = "ios-project"
 root = "DeskPilotApp.Project"
 
-# Visible-English Journeys (--wire, --spec, and Simulator UI_JOURNEY)
+# Visible-English Journeys (Simulator UI_JOURNEY)
 [[lean_exe]]
 name = "journeys"
 root = "DeskPilotJourneys.All"

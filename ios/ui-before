@@ -1,5 +1,5 @@
 #!/bin/bash
-# DeskPilot UI_BEFORE hook for wire-journeys and ui-tests.
+# DeskPilot UI_BEFORE hook for ui-tests.
 # Enables Debug scripted fake hardware/daemons/USB phones so journeys never touch live host services.
 set -euo pipefail
 OUT="${1:?evidence directory}"

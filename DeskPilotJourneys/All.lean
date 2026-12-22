@@ -1,9 +1,6 @@
 import LeanNative.Journey
-import LeanNative.Journey.Wire
 import LeanNative.Journey.English
-import LeanNative.TagDeriving
 import DeskPilotCore
-import DeskPilotApp
 
 /-! # DeskPilotJourneys.All
 
@@ -14,12 +11,8 @@ Visible-English `LeanNative.Journey.English` journeys covering every DeskPilot s
 4. `runners-supervision-and-routing`: starting/stopping local runners together and one at a time, keep-awake hold while Caffeine is off, recent jobs, speed comparison, and unroute-before-stop.
 5. `silo-phone-and-redaction`: recovering `sip_gateway.py` on `en0` IP drift, provisioning Pixel 10a over USB-C, verifying zero leaked secrets/IPs, and leaving read-only Beeper app untouched when stopping daemons. -/
 
-deriving instance LeanNative.Tag for DeskPilotApp.Host
-deriving instance LeanNative.Tag for DeskPilotApp.Msg
-deriving instance LeanNative.Tag for DeskPilotApp.Cmd
-
 namespace DeskPilotJourneys
-open LeanNative LeanNative.Journey LeanNative.Journey.English DeskPilotCore DeskPilotApp
+open LeanNative LeanNative.Journey LeanNative.Journey.English DeskPilotCore
 
 private def envFor (scenario : String) : List (String × String) :=
   [("DESKPILOT_E2E", "1"), ("DESKPILOT_E2E_SCENARIO", scenario)]
@@ -241,5 +234,4 @@ end DeskPilotJourneys
 
 open DeskPilotJourneys in
 def main (args : List String) : IO UInt32 :=
-  let taggedApp := { DeskPilotApp.app with tagging := .derived }
-  LeanNative.Journey.main all args (wire := some (LeanNative.Journey.Wire.app taggedApp))
+  LeanNative.Journey.main all args
